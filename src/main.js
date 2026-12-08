@@ -23,6 +23,11 @@ const {data, ...indexes} = initData(sourceData);
  */
 function collectState() {
     const state = processFormData(new FormData(sampleTable.container));
+    const urlParams = new URLSearchParams(location.search);
+
+    for (const [key, value] of urlParams) {
+        state[key] = value;
+    }
 
     const rowsPerPage = parseInt(state.rowsPerPage);
     const page = parseInt(state.page ?? 1);
