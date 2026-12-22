@@ -16,7 +16,7 @@ export function initFiltering(elements) {
     // код с обработкой очистки поля
     if (action && action.name === "clear") {
       Object.keys(elements).forEach((name) => {
-        if (["INPUT", "SELECT"].includes(elements[name].tagName)) {
+        if (elements[name].name === action.dataset.field) {
           elements[name].value = "";
         }
       });
